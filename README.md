@@ -202,3 +202,33 @@ Example:
 - `validateEmail("@@@@@@@@@@@@") == false`
 - `validateEmail("@") == false`
 - `validateEmail("") == false`
+
+## [usePending](./use-pending.ts)
+
+Tracks whether promises are pending.
+
+Returns:
+1. `pending`: Whether any promise is pending.
+2. `track`: A function that tracks a promise, and returns that same promise.
+
+Example:
+
+```ts
+declare function refresh(): Promise<boolean>;
+
+function RefreshButton() {
+    const [pending, track] = usePending();
+
+    return (
+        <button
+            disabled={pending}
+            onClick={async()=> {
+                const success = await track(refresh());
+                console.log(success);
+            }}
+        >
+            Refresh
+        </button>
+    )
+}
+```
